@@ -19,6 +19,46 @@ import ProximitySidebar, { type ProximitySection } from "@/components/ui/proximi
 
 const MotionImage = motion.create(Image);
 
+let heroImageLoad: Promise<void> | undefined;
+
+function loadHeroBackground() {
+  if (!heroImageLoad) {
+    heroImageLoad = new Promise<void>((resolve) => {
+      const image = new window.Image();
+      let settled = false;
+
+      const finish = async (loaded: boolean) => {
+        if (settled) return;
+        settled = true;
+
+        if (!loaded || image.naturalWidth === 0) {
+          console.error("Hero background failed to load: /hero-image.png");
+          resolve();
+          return;
+        }
+
+        try {
+          if (typeof image.decode === "function") await image.decode();
+        } catch (error) {
+          console.error("Hero background failed to decode: /hero-image.png", error);
+        }
+
+        resolve();
+      };
+
+      image.fetchPriority = "high";
+      image.decoding = "async";
+      image.onload = () => void finish(true);
+      image.onerror = () => void finish(false);
+      image.src = "/hero-image.png";
+
+      if (image.complete) void finish(image.naturalWidth > 0);
+    });
+  }
+
+  return heroImageLoad;
+}
+
 const pageSections: ProximitySection[] = [
   { id: "hero", label: "Home", kind: "title" },
   { id: "github-activity", label: "GitHub Activity", kind: "subtitle" },
@@ -60,7 +100,9 @@ export default function HomeContent({
 }: {
   contributions: ContributionDay[];
 }) {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isHeroImageReady, setIsHeroImageReady] = useState(false);
+  const [hasLoaderSpinCompleted, setHasLoaderSpinCompleted] = useState(false);
+  const isLoading = !isHeroImageReady || !hasLoaderSpinCompleted;
   const logoX = useSpring(useMotionValue(0), { stiffness: 340, damping: 9, mass: 0.45 });
   const logoY = useSpring(useMotionValue(0), { stiffness: 340, damping: 9, mass: 0.45 });
   const logoRotateX = useSpring(useMotionValue(0), { stiffness: 340, damping: 9, mass: 0.45 });
@@ -73,11 +115,23 @@ export default function HomeContent({
     };
   }, [isLoading]);
 
+  useEffect(() => {
+    let active = true;
+
+    void loadHeroBackground().then(() => {
+      if (active) setIsHeroImageReady(true);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <main className="bg-background min-h-screen text-foreground selection:bg-accent/30 selection:text-foreground">
       <LayoutGroup>
         <AnimatePresence mode="wait">
-          {isLoading && <Loader key="loader" onComplete={() => setIsLoading(false)} />}
+          {isLoading && <Loader key="loader" onSpinComplete={() => setHasLoaderSpinCompleted(true)} />}
         </AnimatePresence>
 
         <AnimatePresence>
@@ -128,8 +182,8 @@ export default function HomeContent({
                 </div>
               </section>
               <div className="bg-[#0d0d0d]">
-                <WhatIDo />
                 <Introduction />
+                <WhatIDo />
                 <TechStack />
                 <Journey />
                 <Projects />

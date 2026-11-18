@@ -64,6 +64,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preload" as="image" href="/hero-image.png" fetchPriority="high" />
+      </head>
       <body className={`${inter.variable} ${manrope.variable} ${aeruno.variable} antialiased`}>
         <CustomCursor />
         <SmoothScroll>{children}</SmoothScroll>
