@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap');
 @import "tailwindcss";
 @import "../styles/ovio.css";
 
@@ -28,12 +29,35 @@ body {
   overscroll-behavior: none;
 }
 
+.hero-background {
+  background-image: url("/hero-image.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 68% center;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-background {
+    background-position: 70% center;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-background {
+    background-position: 80% center;
+  }
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading), sans-serif;
 }
 
 .font-aeruno {
   font-family: var(--font-aeruno), sans-serif;
+}
+
+.font-bodoni-moda {
+  font-family: "Bodoni Moda", serif;
 }
 
 .magnetic-logo {
