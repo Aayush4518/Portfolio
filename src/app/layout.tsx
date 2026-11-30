@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
+import JsonLd from "@/components/JsonLd";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -22,25 +23,68 @@ const aeruno = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Aayush Singh | Developer Portfolio",
-  description: "Portfolio of Aayush Singh, building modern web experiences and intelligent systems.",
-  keywords: ["Aayush Singh", "Developer", "Portfolio", "Web Development", "Software Engineer", "Full Stack Developer", "Next.js"],
+  metadataBase: new URL("https://aayushdevfolio.vercel.app"),
+
+  title: {
+    default: "Aayush Singh | Software Developer",
+    template: "%s | Aayush Singh",
+  },
+
+  description:
+    "I'm Aayush Singh, a software developer building modern web applications, full-stack projects and working closely on distributed systems and cloud powered projects.",
+  keywords: [
+    "Aayush Singh",
+    "Aayush Singh Portfolio",
+    "Aayush Singh Developer",
+    "Aayush Singh Software Developer",
+    "Aayush Singh Bangalore",
+    "Aayush Singh Bengaluru",
+    "Software Developer",
+    "Web Developer",
+    "Full Stack Developer",
+    "Next.js Developer",
+    "React Developer",
+    "TypeScript Developer",
+    "Node.js Developer",
+    "Web Development",
+    "Cloud Computing",
+  ],
+
   authors: [{ name: "Aayush Singh" }],
   creator: "Aayush Singh",
+  applicationName: "Aayush Singh Portfolio",
+
+  alternates: {
+    canonical: "/",
+  },
+
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: "https://aayushdevfolio.vercel.app",
-    title: "Aayush Singh | Developer Portfolio",
-    description: "Portfolio of Aayush Singh, building modern web experiences and intelligent systems.",
+    locale: "en_IN",
+    url: "/",
     siteName: "Aayush Singh Portfolio",
+    title: "Aayush Singh | Software Developer",
+    description:
+      "Explore Aayush Singh's portfolio, software projects, web development work and technical experiments.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Aayush Singh - Software Developer Portfolio",
+      },
+    ],
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "Aayush Singh | Developer Portfolio",
-    description: "Portfolio of Aayush Singh, building modern web experiences and intelligent systems.",
+    title: "Aayush Singh | Software Developer",
+    description:
+      "Building modern web applications and cloud-powered systems.",
     creator: "@aayush",
+    images: ["/og-image.png"],
   },
+
   robots: {
     index: true,
     follow: true,
@@ -52,6 +96,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+
   verification: {
     google: "FwcMpT2gilEoGyHuXGI0ebPuCfzpq6Zvaq5r76-lV54",
   },
@@ -66,6 +111,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link rel="preload" as="image" href="/hero-image.png" fetchPriority="high" />
+        <JsonLd />
       </head>
       <body className={`${inter.variable} ${manrope.variable} ${aeruno.variable} antialiased`}>
         <CustomCursor />
