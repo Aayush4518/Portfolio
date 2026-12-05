@@ -5,6 +5,7 @@ import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
 import JsonLd from "@/components/JsonLd";
+// import { GoogleAnalytics } from '@next/third-parties/google'
 
 const inter = Inter({
   variable: "--font-inter",
@@ -117,6 +118,20 @@ export default function RootLayout({
         <CustomCursor />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
+      <script
+        async
+        src={`https://www.googletagmanager.com/gtag/js?id=G-9E5VV3ZX8Y`}
+      />
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-9E5VV3ZX8Y');
+    `,
+        }}
+      />
     </html>
   );
 }
