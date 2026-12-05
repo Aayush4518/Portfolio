@@ -132,6 +132,7 @@ export default function RootLayout({
     `,
         }}
       />
+<script defer src="https://cloud.umami.is/script.js" data-website-id="5d7091f1-4fa2-45df-a9a7-b7708f0b7f65"></script>
     </html>
   );
 }
