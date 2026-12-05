@@ -1,11 +1,14 @@
+
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import localFont from "next/font/local";
+import Script from "next/script";
+
 import "./globals.css";
+
 import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
 import JsonLd from "@/components/JsonLd";
-// import { GoogleAnalytics } from '@next/third-parties/google'
 
 const inter = Inter({
   variable: "--font-inter",
@@ -33,6 +36,7 @@ export const metadata: Metadata = {
 
   description:
     "I'm Aayush Singh, a software developer building modern web applications, full-stack projects and working closely on distributed systems and cloud powered projects.",
+
   keywords: [
     "Aayush Singh",
     "Aayush Singh Portfolio",
@@ -111,28 +115,44 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="preload" as="image" href="/hero-image.png" fetchPriority="high" />
+        <link
+          rel="preload"
+          as="image"
+          href="/hero-image.png"
+          fetchPriority="high"
+        />
         <JsonLd />
       </head>
-      <body className={`${inter.variable} ${manrope.variable} ${aeruno.variable} antialiased`}>
+
+      <body
+        className={`${inter.variable} ${manrope.variable} ${aeruno.variable} antialiased`}
+      >
         <CustomCursor />
+
         <SmoothScroll>{children}</SmoothScroll>
+
+        {/* Google Analytics */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-9E5VV3ZX8Y"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-9E5VV3ZX8Y');
+          `}
+        </Script>
+
+        {/* Umami Analytics */}
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id="5d7091f1-4fa2-45df-a9a7-b7708f0b7f65"
+          strategy="afterInteractive"
+        />
       </body>
-      <script
-        async
-        src={`https://www.googletagmanager.com/gtag/js?id=G-9E5VV3ZX8Y`}
-      />
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-9E5VV3ZX8Y');
-    `,
-        }}
-      />
-<script defer src="https://cloud.umami.is/script.js" data-website-id="5d7091f1-4fa2-45df-a9a7-b7708f0b7f65"></script>
     </html>
   );
 }
