@@ -2,7 +2,7 @@ const personStructuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Aayush Singh",
-  url: "https://aayushdevfolio.vercel.app",
+  url: "https://aayushsingh.dev",
   jobTitle: "Software Developer",
   description:
     "Software developer building modern web applications and cloud-powered systems.",

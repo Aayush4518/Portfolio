@@ -1,6 +1,6 @@
 # 🚀 Aayush's Portfolio
 
-[Live App](https://aayushdevfolio.vercel.app)
+[Live App](https://aayushsingh.dev)
 
 ![Portfolio](public/portfolio.png)
 
@@ -72,7 +72,7 @@ pnpm dev
 ## 🚢 Deployment
 
 This project is deployed on Vercel.
-[Live App](https://aayushdevfolio.vercel.app)
+[Live App](https://aayushsingh.dev)
 
 ---
 

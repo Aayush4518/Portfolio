@@ -24,7 +24,7 @@ const aeruno = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aayushdevfolio.vercel.app"),
+  metadataBase: new URL("https://aayushsingh.dev"),
 
   title: {
     default: "Aayush Singh | Software Developer",
